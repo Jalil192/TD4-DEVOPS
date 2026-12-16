@@ -1,0 +1,20 @@
+Exercice 4 - Correction du workflow CI
+
+Erreur 1 :
+Remplacement de pull-request par pull_request.
+Le nom de l'événement GitHub était incorrect.
+
+Erreur 2 :
+Remplacement de needs: lints par needs: lint.
+Le job lints n'existe pas dans le workflow.
+
+Erreur 3 :
+Ajout de runs-on: ubuntu-latest dans le job test.
+Chaque job doit disposer de son propre runner.
+
+Erreur 4 :
+Placement de npm ci avant npm test.
+Les dépendances doivent être installées avant les tests.
+
+Le workflow corrigé permet d'exécuter le lint,
+puis les tests si le lint réussit.
